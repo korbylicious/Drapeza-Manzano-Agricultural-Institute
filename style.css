@@ -1,0 +1,102 @@
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Arial', sans-serif;
+}
+
+/* Body with full background image */
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: url('schoolpic7.jpg') no-repeat center center fixed; /* full background */
+    background-size: cover; /* makes image cover whole screen */
+}
+
+/* Container to center form */
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+/* Form container */
+.form-container {
+    background-color: rgba(255, 255, 255, 0.85); /* semi-transparent so background shows through */
+    padding: 40px 30px;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+    width: 350px;
+    text-align: center;
+}
+
+/* Optional small logo above form */
+.form-logo {
+    width: 100px;
+    height: auto;
+    margin-bottom: 20px;
+    border-radius: 50%;
+}
+
+/* Form headings */
+h2 {
+    font-size: 22px;
+    margin-bottom: 20px;
+    color: #2c3e50;
+}
+
+form h3 {
+    margin-bottom: 15px;
+    color: #16a085;
+}
+
+/* Inputs */
+form input {
+    width: 100%;
+    padding: 10px 12px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    outline: none;
+    font-size: 16px;
+}
+
+/* Buttons with green gradient */
+form button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 15px;
+    background: linear-gradient(45deg, #2ecc71, #27ae60, #16a085, #1abc9c);
+    border: none;
+    border-radius: 8px;
+    color: #fff;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+form button:hover {
+    background: linear-gradient(45deg, #1abc9c, #16a085, #27ae60, #2ecc71);
+}
+
+/* Links inside forms */
+form p {
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+form span {
+    color: #16a085;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* Hide forms initially */
+.hidden {
+    display: none;
+}

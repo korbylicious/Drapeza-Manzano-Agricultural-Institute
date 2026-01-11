@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School Portal - Home</title>
+    <link rel="stylesheet" href="home.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">Drapeza-Manzano Agricultural Institute</div>
+    <nav>
+        <a href="#">Home</a>
+        <a href="#" id="aboutBtn">About Us</a>
+        <a href="#courses">Classes</a>
+        <a href="#contact">Contact</a>
+       <a href="#" id="logoutBtn" class="btn-logout">Log Out</a>
+        <a href="#" id="enrollBtn" class="btn-enroll">Enroll Now</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="hero-text">
+        <h1>Welcome to Our School</h1>
+        <p>Providing quality education and fun learning experiences for every child.</p>
+        <a href="#courses" class="btn">Learn More</a>
+    </div>
+    <div class="hero-image">
+        <img src="schoolpic.jpg">
+    </div>
+</section>
+
+<section class="courses" id="courses">
+    <h2>Our TESDA Courses</h2>
+
+    <div class="course-container">
+
+        <div class="course-card large">
+            <img src="schoolpic9.jpg">
+            <div class="course-info">
+                <h3>Agri-Fishery</h3>
+                <p>Learn modern agricultural techniques.</p>
+                <a href="#" class="course-btn">View Details</a>
+            </div>
+        </div>
+
+        <div class="course-card large">
+            <img src="schoolpic7.jpg">
+            <div class="course-info">
+                <h3>Electrical Installation & Maintenance</h3>
+                <p>Hands-on electrical training.</p>
+                <a href="#" class="course-btn">View Details</a>
+            </div>
+        </div>
+
+        <div class="course-card large">
+            <img src="schoolpic2.jpg">
+            <div class="course-info">
+                <h3>Farming / Cultivating</h3>
+                <p>Sustainable agriculture practices.</p>
+                <a href="#" class="course-btn">View Details</a>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<footer id="contact">
+    <p>&copy; Drapeza-Manzano Agricultural Institute. All rights reserved.</p>
+</footer>
+
+<!-- ABOUT MODAL -->
+<div id="aboutSlide" class="about-slide fullscreen">
+    <div class="about-content fullscreen-content">
+        <span class="close-btn" id="closeAbout">&times;</span>
+        <h2>About Our School</h2>
+        <p>TESDA Accredited Agricultural Institute</p>
+    </div>
+</div>
+
+<!-- ENROLL RECORDS MODAL -->
+<div id="enrollModal" class="course-modal" style="display:none;">
+    <div class="modal-content">
+        <span class="modal-close" id="closeEnroll">&times;</span>
+        <h2>Registered Students</h2>
+
+        <table border="1" width="100%" cellpadding="8" style="border-collapse:collapse;">
+            <thead>
+                <tr>
+                    <th>Full Name</th>
+                    <th>Username</th>
+                    <th>Email</th>
+                </tr>
+            </thead>
+            <tbody id="enrollTable"></tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+/* ABOUT */
+const aboutBtn = document.getElementById("aboutBtn");
+const aboutSlide = document.getElementById("aboutSlide");
+const closeAbout = document.getElementById("closeAbout");
+
+aboutBtn.onclick = () => aboutSlide.classList.add("active");
+closeAbout.onclick = () => aboutSlide.classList.remove("active");
+
+/* ENROLL RECORDS */
+const enrollBtn = document.getElementById("enrollBtn");
+const enrollModal = document.getElementById("enrollModal");
+const closeEnroll = document.getElementById("closeEnroll");
+const enrollTable = document.getElementById("enrollTable");
+
+enrollBtn.onclick = (e) => {
+    e.preventDefault();
+    enrollTable.innerHTML = "";
+
+    const users = JSON.parse(localStorage.getItem("users")) || [];
+
+    if (users.length === 0) {
+        enrollTable.innerHTML =
+            "<tr><td colspan='3' style='text-align:center;'>No registered students</td></tr>";
+    } else {
+        users.forEach(u => {
+            enrollTable.innerHTML += `
+                <tr>
+                    <td>${u.name}</td>
+                    <td>${u.username}</td>
+                    <td>${u.email}</td>
+                </tr>`;
+        });
+    }
+
+    enrollModal.style.display = "flex";
+};
+
+closeEnroll.onclick = () => enrollModal.style.display = "none";
+</script>
+
+</body>
+</html>
